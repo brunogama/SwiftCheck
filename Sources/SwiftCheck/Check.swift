@@ -162,12 +162,25 @@ infix operator <-
 public func <- (checker : AssertiveQuickCheck, test : @autoclosure @escaping () -> Testable) {
 	switch quickCheckWithResult(checker.args, test()) {
 	case let .failure(_, _, seed, sz, reason, _, _):
-		XCTFail(reason + "; Replay with \(seed) and size \(sz)", file: checker.file, line: checker.line)
+		swiftCheckReportFailure(
+			reason + "; Replay with \(seed) and size \(sz)",
+			file: checker.file,
+			line: checker.line
+		)
 	case let .noExpectedFailure(_, seed, sz, _, _):
-		XCTFail("Expected property to fail but it didn't.  Replay with \(seed) and size \(sz)", file: checker.file, line: checker.line)
+		swiftCheckReportFailure(
+			"Expected property to fail but it didn't.  Replay with \(seed) and size \(sz)",
+			file: checker.file,
+			line: checker.line
+		)
 	case let .insufficientCoverage(_, seed, sz, _, _):
-		XCTFail("Property coverage insufficient.  Replay with \(seed) and size \(sz)", file: checker.file, line: checker.line)
-	default: ()
+		swiftCheckReportFailure(
+			"Property coverage insufficient.  Replay with \(seed) and size \(sz)",
+			file: checker.file,
+			line: checker.line
+		)
+	default:
+		break
 	}
 }
 
@@ -175,12 +188,25 @@ public func <- (checker : AssertiveQuickCheck, test : @autoclosure @escaping () 
 public func <- (checker : AssertiveQuickCheck, test : () -> Testable) {
 	switch quickCheckWithResult(checker.args, test()) {
 	case let .failure(_, _, seed, sz, reason, _, _):
-		XCTFail(reason + "; Replay with \(seed) and size \(sz)", file: checker.file, line: checker.line)
+		swiftCheckReportFailure(
+			reason + "; Replay with \(seed) and size \(sz)",
+			file: checker.file,
+			line: checker.line
+		)
 	case let .noExpectedFailure(_, seed, sz, _, _):
-		XCTFail("Expected property to fail but it didn't.  Replay with \(seed) and size \(sz)", file: checker.file, line: checker.line)
+		swiftCheckReportFailure(
+			"Expected property to fail but it didn't.  Replay with \(seed) and size \(sz)",
+			file: checker.file,
+			line: checker.line
+		)
 	case let .insufficientCoverage(_, seed, sz, _, _):
-		XCTFail("Property coverage insufficient.  Replay with \(seed) and size \(sz)", file: checker.file, line: checker.line)
-	default: ()
+		swiftCheckReportFailure(
+			"Property coverage insufficient.  Replay with \(seed) and size \(sz)",
+			file: checker.file,
+			line: checker.line
+		)
+	default:
+		break
 	}
 }
 
@@ -355,4 +381,3 @@ public func ^||^ (p1 : Testable, p2 : Testable) -> Property {
 	return disjoin(p1.property, p2.property)
 }
 
-import XCTest
